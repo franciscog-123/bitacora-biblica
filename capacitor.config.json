@@ -1,0 +1,18 @@
+{
+  "appId": "org.bitacorabiblica.app",
+  "appName": "Bitácora Bíblica",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#0b1120"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_bible",
+      "iconColor": "#f59e0b"
+    }
+  }
+}

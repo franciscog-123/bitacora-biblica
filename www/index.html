@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" data-theme="slate">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;" />
+  <title>Bitácora Bíblica</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Cabecera principal -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="icon-btn" id="btn-menu" aria-label="Abrir menú de módulos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div style="min-width:0">
+        <div class="brand-title">Bitácora Bíblica</div>
+        <div class="brand-sub" id="header-subtitle">Plan de lectura</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="btn-settings" aria-label="Abrir configuración">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fondo para drawers -->
+  <div class="backdrop" id="drawer-backdrop"></div>
+
+  <!-- Menú lateral de los 7 módulos -->
+  <aside class="drawer" id="nav-drawer" aria-label="Navegación">
+    <div class="drawer-head">
+      <div>
+        <div class="bold" style="font-size:15px">Módulos</div>
+        <div class="xs muted">100 % Offline · v0.1</div>
+      </div>
+      <button class="icon-btn" id="nav-close" aria-label="Cerrar menú">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-nav-list"></div>
+  </aside>
+
+  <!-- Panel derecho de Configuración -->
+  <aside class="drawer right" id="settings-drawer" aria-label="Configuración">
+    <div class="drawer-head">
+      <div class="bold" style="font-size:15px">Configuración</div>
+      <button class="icon-btn" id="settings-close" aria-label="Cerrar configuración">✕</button>
+    </div>
+    <div class="drawer-body" id="settings-body"></div>
+  </aside>
+
+  <!-- Vistas de los 7 módulos -->
+  <main class="app-main">
+    <section class="view-section active" id="view-plan"></section>
+    <section class="view-section" id="view-bible"></section>
+    <section class="view-section" id="view-practice"></section>
+    <section class="view-section" id="view-study"></section>
+    <section class="view-section" id="view-lineage"></section>
+    <section class="view-section" id="view-geography"></section>
+    <section class="view-section" id="view-notebook"></section>
+  </main>
+
+  <!-- Barra inferior opcional (desactivada por defecto) -->
+  <nav class="bottom-bar hidden" id="bottom-bar" aria-label="Accesos rápidos"></nav>
+
+  <!-- Notificación toast flotante -->
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <!-- Datos locales (sin CDN) -->
+  <script src="data/books.js"></script>
+  <script src="data/study-books.js"></script>
+  <script src="data/genealogy.js"></script>
+  <script src="data/geography.js"></script>
+  <script src="data/verse-bank.js"></script>
+  <script src="data/rvr1909-sample.js"></script>
+
+  <!-- Módulos de la aplicación -->
+  <script src="js/storage.js"></script>
+  <script src="js/native.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/bible.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/study.js"></script>
+  <script src="js/lineage.js"></script>
+  <script src="js/geography.js"></script>
+  <script src="js/notebook.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

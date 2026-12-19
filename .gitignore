@@ -1,0 +1,14 @@
+node_modules/
+android/
+release/
+www/data/rvr1909.json
+*.jks
+*.keystore
+*.b64
+*.apk
+*.aab
+*.sha256
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
