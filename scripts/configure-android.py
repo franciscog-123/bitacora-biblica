@@ -58,7 +58,7 @@ def patch_gradle():
     )
     if "buildTypes {" not in text:
         raise RuntimeError("No se encontró buildTypes en build.gradle")
-    text = text.replace("buildTypes {", signing_block + "    buildTypes {", 1)
+
     release_patch = (
         "release {\n"
         "            def ksCheck = System.getenv(\"KEYSTORE_FILE\")\n"
@@ -66,7 +66,10 @@ def patch_gradle():
         "                signingConfig signingConfigs.release\n"
         "            }"
     )
-    text = re.sub(r"release\s*\{", release_patch, text, count=1)
+    head, tail = text.split("buildTypes {", 1)
+    tail = re.sub(r"release\s*\{", release_patch, tail, count=1)
+    text = head + "buildTypes {" + tail
+    text = text.replace("buildTypes {", signing_block + "    buildTypes {", 1)
     text = re.sub(r"versionCode\s+\d+", "versionCode 1", text, count=1)
     text = re.sub(r'versionName\s+"[^"]+"', 'versionName "0.1.0"', text, count=1)
     with open(GRADLE_PATH, "w", encoding="utf-8") as f:
